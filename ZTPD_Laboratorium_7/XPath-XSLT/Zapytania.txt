@@ -1,0 +1,38 @@
+# Zadanie 27
+for $k in doc('C:/Users/Lenovo/Desktop/AdvancedDataProcessingTechnologies/ZTPD_Laboratorium_7/XPath-XSLT/swiat.xml')/SWIAT/KRAJE/KRAJ
+return <KRAJ>
+    {$k/NAZWA, $k/STOLICA}
+</KRAJ>
+
+# Zadanie 28
+for $k in doc('C:/Users/Lenovo/Desktop/AdvancedDataProcessingTechnologies/ZTPD_Laboratorium_7/XPath-XSLT/swiat.xml')/SWIAT/KRAJE/KRAJ[starts-with(NAZWA, 'A')]
+return <KRAJ>
+    {$k/NAZWA, $k/STOLICA}
+</KRAJ>
+
+# Zadanie 29
+for $k in doc('C:/Users/Lenovo/Desktop/AdvancedDataProcessingTechnologies/ZTPD_Laboratorium_7/XPath-XSLT/swiat.xml')/SWIAT/KRAJE/KRAJ[substring(NAZWA, 1, 1) = substring(STOLICA, 1, 1)]
+return <KRAJ>
+    {$k/NAZWA, $k/STOLICA}
+</KRAJ>
+
+# Zadanie 30
+doc('C:/Users/Lenovo/Desktop/AdvancedDataProcessingTechnologies/ZTPD_Laboratorium_7/XPath-XSLT/swiat.xml')//KRAJ
+
+# Zadanie 31
+doc('C:/Users/Lenovo/Desktop/AdvancedDataProcessingTechnologies/ZTPD_Laboratorium_7/XPath-XSLT/zesp_prac.xml')
+
+# Zadanie 32.
+doc('C:/Users/Lenovo/Desktop/AdvancedDataProcessingTechnologies/ZTPD_Laboratorium_7/XPath-XSLT/zesp_prac.xml')//NAZWISKO
+
+# Zadanie 33
+doc('C:/Users/Lenovo/Desktop/AdvancedDataProcessingTechnologies/ZTPD_Laboratorium_7/XPath-XSLT/zesp_prac.xml')//ROW[NAZWA='SYSTEMY EKSPERCKIE']/PRACOWNICY/ROW/NAZWISKO/text()
+
+# Zadanie 34.
+count(doc('C:/Users/Lenovo/Desktop/AdvancedDataProcessingTechnologies/ZTPD_Laboratorium_7/XPath-XSLT/zesp_prac.xml')//ROW[ID_ZESP=10]/PRACOWNICY/ROW)
+
+# Zadanie 35.
+doc('C:/Users/Lenovo/Desktop/AdvancedDataProcessingTechnologies/ZTPD_Laboratorium_7/XPath-XSLT/zesp_prac.xml')//PRACOWNICY/ROW[ID_SZEFA=100]/NAZWISKO
+
+# Zadanie 36
+sum(doc('C:/Users/Lenovo/Desktop/AdvancedDataProcessingTechnologies/ZTPD_Laboratorium_7/XPath-XSLT/zesp_prac.xml')//ROW[PRACOWNICY/ROW/NAZWISKO='BRZEZINSKI']/PRACOWNICY/ROW/PLACA_POD)
